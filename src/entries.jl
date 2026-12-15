@@ -69,7 +69,10 @@ end
 function Makie.plot!(ae::AxisEntries)
     axis, entries = ae.axis, ae.entries
     for entry in entries
-        plot = entry.plottype(Tuple(entry.positional), Dict{Symbol, Any}(pairs(entry.named)))
+        attrs = Dict{Symbol, Any}(pairs(entry.named))
+        # Makie 0.25 requires this when constructing a plot directly; `true` matches `plot!(ax, ...)`
+        get!(attrs, :force_dimconverts, true)
+        plot = entry.plottype(Tuple(entry.positional), attrs)
         plot!(axis, plot)
     end
     return ae

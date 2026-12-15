@@ -424,7 +424,7 @@ function aesthetic_mapping(::Type{Contour}, ::Normal, ::Normal, ::Normal)
 end
 
 # if this wasn't set, a contour plot would be colored with a colormap according to positional arg 3, but we currently cannot handle that in the right way
-mandatory_attributes(::Type{Contour}) = dictionary([:colormap => [Makie.current_default_theme()[:linecolor][]]])
+mandatory_attributes(::Type{Contour}) = dictionary([:colormap => [to_value(Makie.current_default_theme()[:linecolor])]])
 
 function aesthetic_mapping(::Type{QQPlot}, ::Normal, ::Normal)
     return dictionary(

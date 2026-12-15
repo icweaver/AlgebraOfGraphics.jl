@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added compatibility for Makie 0.25 and dropped Makie 0.24.
 - Added support for `Pie` plots [#787](https://github.com/MakieOrg/AlgebraOfGraphics.jl/pull/787).
 
 ## v0.13.2 - 2026-09-03

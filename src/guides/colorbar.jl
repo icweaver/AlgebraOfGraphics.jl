@@ -73,7 +73,7 @@ function continuous_colorbar(colorscale::ContinuousScale)
 
     return (;
         label,
-        limits,
+        colorrange = limits,
         colormap,
         lowclip,
         highclip,
@@ -117,14 +117,14 @@ function categorical_colorbar(scale::CategoricalScale)
             lowclip = popfirst!(colors)
             popfirst!(values)
         else
-            lowclip = nothing
+            lowclip = Makie.automatic
         end
 
         if !isfinite(values[end])
             highclip = pop!(colors)
             pop!(values)
         else
-            highclip = nothing
+            highclip = Makie.automatic
         end
 
         # Colorbar limits/stops need to be unitless; the unit, if any, is appended to the
@@ -138,7 +138,7 @@ function categorical_colorbar(scale::CategoricalScale)
             label = append_unit_string(label, unit_string(unit))
         end
         return (;
-            limits,
+            colorrange = limits,
             colormap,
             label,
             lowclip,
@@ -150,7 +150,7 @@ function categorical_colorbar(scale::CategoricalScale)
         ticks = (1:length(pv), reverse(datalabels(scale)))
         colormap = cgrad(reverse(pv), range(0, 1, length = length(pv) + 1); categorical = true)
         return (;
-            limits,
+            colorrange = limits,
             colormap,
             ticks,
             label,

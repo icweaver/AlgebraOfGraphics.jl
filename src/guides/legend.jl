@@ -412,7 +412,7 @@ function _legend_elements(processedlayer, scale_args::MixedArguments)
         d = Dict{Symbol, Any}(pairs(legend_kw))
         delete!(d, :visible)
         if !isempty(d)
-            override = Makie.LegendOverride(d)
+            override = Makie.Attributes(d)
             for el in els
                 Makie.apply_legend_override!(el, override)
             end

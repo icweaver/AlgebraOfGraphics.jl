@@ -737,7 +737,7 @@ function full_rescale(data, key, aes_mapping, scale_mapping, categoricalscales, 
 end
 
 function default_colormap()
-    return Makie.current_default_theme().colormap[]
+    return to_value(Makie.current_default_theme().colormap)
 end
 
 full_rescale(data, aes, scale::CategoricalScale) = rescale(data, scale)

@@ -237,7 +237,7 @@ function _draw(ae::Matrix{AxisSpecEntries}; axis = Dictionary{Symbol, Any}(), fi
             legend!(fg; _remove_show_kw(pairs(legend))...)
         end
 
-        base_fontsize = Makie.theme(fg.figure.scene)[:fontsize][]
+        base_fontsize = to_value(Makie.theme(fg.figure.scene)[:fontsize])
 
         halign = fs.titlealign === nothing ? :left : fs.titlealign
         justification = halign
@@ -500,7 +500,7 @@ function facet_labels!(specs::Vector{<:Pair}, aes, scale, dir)
     # reference axis to extract attributes
     ax = first(nonemptyaxes(aes))
 
-    axdefaults = Makie.block_defaults(Axis, Dict(), nothing)
+    axdefaults = Makie.default_theme(nothing, Axis)
 
     color = get(() -> axdefaults[:titlecolor], ax.kwargs, :titlecolor)
     font = get(() -> axdefaults[:titlefont], ax.kwargs, :titlefont)
